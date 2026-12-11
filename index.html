@@ -155,6 +155,22 @@ h1 em{font-style:normal;color:var(--orange)}
 .visit.pri{background:#446b36;border-color:#446b36;color:#fff}
 .visit.pri:hover{background:#3a5c2e}
 .visit span{opacity:.7}
+.links.row{flex-direction:row}
+.links.row .visit.pri{flex:1}
+.qrb{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border:1px solid #cbdcb8;border-radius:10px;background:var(--c-soft);color:var(--c-visit);font:700 14px var(--orbit),sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.qrb:hover{background:#d8e8c6;transform:translateY(-1px)}
+.qrb svg{width:17px;height:17px}
+#qrm{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:#1b2f52b3;backdrop-filter:blur(6px)}
+#qrm.on{display:grid}
+#qrm .box{background:#fff;border-radius:22px;padding:26px 28px 22px;text-align:center;box-shadow:0 30px 70px -20px #0008;max-width:min(92vw,480px)}
+#qrm .k{font-size:12.5px;font-weight:800;color:var(--c-visit);letter-spacing:.5px}
+#qrm h3{margin:6px 0 14px;font:700 21px var(--orbit),sans-serif;color:var(--ink)}
+#qrm .code{width:min(70vw,340px);aspect-ratio:1;margin:0 auto}
+#qrm .code svg{width:100%;height:100%;display:block}
+#qrm .u{margin:12px 0 16px;font-size:12px;color:var(--sub);word-break:break-all}
+#qrm .act{display:flex;gap:8px;justify-content:center}
+#qrm .act a,#qrm .act button{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #cbdcb8;background:var(--c-soft);color:var(--c-visit);font:700 14px var(--orbit),sans-serif;cursor:pointer;display:flex;align-items:center;text-decoration:none}
+#qrm .act a{background:#446b36;color:#fff;border-color:#446b36}
 .close{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;border:0;background:#eef2e7;color:#647f5a;font-size:16px;cursor:pointer}
 .close:hover{background:#fff}
 
@@ -233,7 +249,7 @@ h1 em{font-style:normal;color:var(--orange)}
     </section>
 
     <section class="view" id="v-apps" aria-label="학습 웹앱실">
-      <div class="head"><span class="kick">학습 웹앱실</span><h1>수업에서 함께 쓰는 <em>웹앱</em></h1><p>카드를 누르면 뒤집히면서 웹앱 설명이 나와요. ‘웹앱 열기’는 새 창에서 열려요.</p></div>
+      <div class="head"><span class="kick">학습 웹앱실</span><h1>수업에서 함께 쓰는 <em>웹앱</em></h1><p>카드를 누르면 뒤집히면서 웹앱 설명이 나와요. ‘링크 열기’는 새 창에서, ‘QR’은 학생 태블릿으로 바로 접속할 수 있게 크게 띄워요.</p></div>
       <div class="grid" id="appList"></div>
     </section>
 
@@ -376,7 +392,7 @@ h1 em{font-style:normal;color:var(--orange)}
             <h3>${esc(a.title)}</h3>
             <p>${esc(a.description)}</p>
             <div class="tags">${(a.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
-            <div class="links"><a class="visit pri" href="${esc(a.url)}" target="_blank" rel="noopener">웹앱 열기 <span>↗</span></a></div>
+            <div class="links row"><a class="visit pri" href="${esc(a.url)}" target="_blank" rel="noopener">링크 열기 <span>↗</span></a><button type="button" class="qrb" data-qr="${esc(a.url)}" data-t="${esc(a.short)}" aria-label="${esc(a.short)} QR코드 띄우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4M17 21v-.01"/></svg>QR</button></div>
           </div>
         </div>
       </div>`).join('');
@@ -428,6 +444,22 @@ h1 em{font-style:normal;color:var(--orange)}
   show(start);
   addEventListener('hashchange', () => show(location.hash.slice(1)));
 }
+</script>
+<div id="qrm" role="dialog" aria-modal="true" aria-labelledby="qrt"><div class="box"><div class="k">휴대폰·태블릿 카메라로 찍어 접속</div><h3 id="qrt"></h3><div class="code" id="qrc"></div><div class="u" id="qru"></div><div class="act"><a id="qro" target="_blank" rel="noopener">링크 열기 ↗</a><button type="button" id="qrx">닫기</button></div></div></div>
+<script src="assets/vendor/qrcode.js"></script>
+<script>
+(()=>{const m=document.getElementById('qrm');let back=null;
+ const close=()=>{m.classList.remove('on');back&&back.focus({preventScroll:true});};
+ document.addEventListener('click',e=>{const b=e.target.closest('.qrb');
+  if(b){e.stopPropagation();back=b;const u=b.dataset.qr;
+   const q=qrcode(0,'M');q.addData(u);q.make();
+   document.getElementById('qrc').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});
+   document.getElementById('qrt').textContent=b.dataset.t;document.getElementById('qru').textContent=u;
+   document.getElementById('qro').href=u;m.classList.add('on');document.getElementById('qrx').focus();return;}
+  if(e.target===m)close();},true);
+ document.getElementById('qrx').addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on')){e.stopPropagation();close();}},true);
+})();
 </script>
 </body>
 </html>
