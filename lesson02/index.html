@@ -336,6 +336,11 @@ table.mtx tr.pick td{background:#FFF7ED;font-weight:800}
 .slide.ans table.mtx tr.pick td:first-child::after{content:" ✔";color:#E06C14}
 table.mtx .blank{height:52px}
 .blanks.sm li{font-size:34px}
+.g4s .card h3 .blank{width:150px;height:64px;vertical-align:middle}
+.g4s .card h3 .blank.cho{width:170px;display:inline-flex;align-items:center;justify-content:center}
+.g4s .card h3 .blank.cho::before{content:attr(data-c)!important;float:none!important;margin:0!important;color:var(--sub)}
+.g4s .card h3 .blank.cho::after{content:none!important}
+.g4s .card h3 .blank.cho.ans1::before,.slide.ans .g4s .card h3 .blank.cho::before{content:attr(data-a)!important;color:var(--accent)}
 .bins3.short .card{min-height:300px}
 .grid32.g4.g4s{grid-auto-rows:232px}
 </style>
@@ -437,9 +442,9 @@ table.mtx .blank{height:52px}
  <h2>브레인스토밍의 <span class="em">네 가지 규칙</span></h2>
  <div class="grid32 g4 g4s" data-flip="">
   <div class="card"><h3>비판 금지</h3><p>다른 사람의 아이디어를 평가하거나 비판하지 않는다</p></div>
-  <div class="card"><h3>질보다 양</h3><p>좋은 아이디어보다 많은 아이디어를 먼저 낸다</p></div>
+  <div class="card"><h3>질 <span class="blank" role="img" aria-label="빈칸" data-a="<" style="width:120px"></span> 양</h3><p>좋은 아이디어보다 많은 아이디어를 먼저 낸다</p></div>
   <div class="card"><h3>자유로운 분위기</h3><p>엉뚱한 생각도 마음껏 말할 수 있게 한다</p></div>
-  <div class="card"><h3>결합과 개선</h3><p>나온 아이디어를 합치고 다듬어 더 좋게 만든다</p></div>
+  <div class="card"><h3><span class="blank cho" role="img" aria-label="빈칸" data-a="결합" data-c="ㄱㅎ"></span>과 <span class="blank cho" role="img" aria-label="빈칸" data-a="개선" data-c="ㄱㅅ"></span></h3><p>나온 아이디어를 합치고 다듬어 더 좋게 만든다</p></div>
  </div>
  <div class="xmemo"><b>용어</b>강제 결합법: 문제와 관련이 없어 보이는 다른 대상을 강제로 연결해 아이디어를 얻는 기법</div>
  <div class="foot"><span>Ⅳ. 공학의 기초 · 2차시 공학적 문제 해결 과정과 혁신 사례</span><span>0 / 0</span></div>
@@ -487,7 +492,7 @@ table.mtx .blank{height:52px}
 <section class="slide body tight" data-title="⑦ 평가">
  <span class="kick">⑦ 평가 · 자기 평가와 동료 평가</span>
  <h2>완성한 실내화, <span class="em">요구를 만족했을까?</span></h2>
- <ul class="sum" data-check="">
+ <ul class="sum" data-check="" data-msg="만족한 것을 누르세요" data-done="모두 만족했어요!">
   <li><span class="ck">✔</span>인터뷰·관찰·설문 조사로 사용자의 요구를 확인하였는가?</li>
   <li><span class="ck">✔</span>사용자 요구를 바탕으로 공학적 문제를 정의하였는가?</li>
   <li><span class="ck">✔</span>아이디어를 탐색하고 평가 기법으로 최적의 아이디어를 골랐는가?</li>
@@ -1157,7 +1162,7 @@ body.spread .veil::after,body.spread .flip::after{display:none!important}body.sp
 
  /* --- 체크 목록 [data-check] --- */
  $(deck,'[data-check]').forEach(function(u){ var s=u.closest('.slide'), ls=$(u,':scope>li'), msg=label(s); u.classList.add('todo');
-  function up(){ var n=ls.filter(function(l){ return l.classList.contains('done2'); }).length; msg.textContent=n===ls.length?'모두 기억했어요!':'기억한 것을 누르세요 '+n+' / '+ls.length; return n===ls.length; }
+  function up(){ var n=ls.filter(function(l){ return l.classList.contains('done2'); }).length; msg.textContent=n===ls.length?(u.dataset.done||'모두 기억했어요!'):(u.dataset.msg||'기억한 것을 누르세요')+' '+n+' / '+ls.length; return n===ls.length; }
   ls.forEach(function(l){ tap(l,function(){ l.classList.toggle('done2'); l.setAttribute('aria-pressed',l.classList.contains('done2')); if(up()) burst(22,0); }); }); s.fxEnter.push(function(){ ls.forEach(function(l){ l.classList.remove('done2'); }); up(); });
  });
 
