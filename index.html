@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기술·가정 수업 자료</title>
+<title>[고등] 기술·가정 수업 자료</title>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -55,12 +55,27 @@ a{color:inherit}
 .obj{position:absolute;transform:translate3d(calc(var(--mx)*var(--d)),calc(var(--my)*var(--d)),0) rotate(calc(var(--mx)*var(--r)));transition:transform .25s ease-out;opacity:.9}
 .obj svg{display:block;width:100%;height:auto}
 .o1{--d:-34px;--r:6deg;width:150px;right:7%;top:14%}
-.o2{--d:22px;--r:-10deg;width:74px;right:3%;bottom:2%}
+.o2{--d:22px;--r:-10deg;width:74px;right:10%;bottom:2%}
 .o3{--d:-18px;--r:12deg;width:120px;left:4%;bottom:10%}
 .o4{--d:40px;--r:-4deg;width:60px;left:60%;top:30%}
 .o5{--d:-52px;--r:8deg;width:220px;left:44%;top:-60px;opacity:.5}
 
-.scroll{position:relative;z-index:2;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,4vh,44px) max(3vw,24px) 40px;scrollbar-width:thin;scrollbar-color:rgba(27,47,82,.3) transparent}
+.body{position:relative;z-index:2;flex:1;min-height:0;display:flex}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,4vh,44px) max(3vw,24px) 40px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+/* 직접 만든 스크롤 막대 */
+.rail{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 0 18px;margin-right:10px}
+.rail button{width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:12px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s,color .2s}
+.rail button:hover{background:var(--navy);color:#fff}
+.track{position:relative;flex:1;width:12px;border-radius:99px;background:rgba(27,47,82,.08);box-shadow:inset 0 1px 3px rgba(27,47,82,.18);cursor:pointer}
+.thumb{position:absolute;left:-3px;right:-3px;top:0;min-height:56px;border-radius:99px;background:linear-gradient(180deg,#2E3A8C,#1B2F52);box-shadow:0 6px 14px -4px rgba(27,47,82,.55),inset 0 1px 0 rgba(255,255,255,.35);cursor:grab;touch-action:none}
+.thumb::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:14px;translate:-50% -50%;background:repeating-linear-gradient(transparent 0 2px,rgba(255,255,255,.7) 2px 4px)}
+.thumb::after{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:var(--p,0%);max-height:calc(100% - 6px);border-radius:99px;background:linear-gradient(180deg,var(--green),var(--orange));opacity:.0}
+.thumb.drag{cursor:grabbing}
+.rail.full .thumb{opacity:.35;cursor:default}
+.pct{font:800 11px var(--f,inherit);color:var(--sub);font-variant-numeric:tabular-nums}
+.marks{position:absolute;inset:0;pointer-events:none}
+.marks i{position:absolute;left:50%;width:18px;height:3px;translate:-50% -50%;border-radius:2px;background:var(--orange)}
 .head{max-width:1180px;margin-bottom:22px}
 h1{font-size:clamp(30px,3.6vw,46px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--orange)}
@@ -119,7 +134,7 @@ h1 em{font-style:normal;color:var(--orange)}
 </head>
 <body>
 <aside class="side" id="side" aria-label="단원과 차시">
-  <div class="brand"><small>2027 기술·가정</small><b>수업 자료실</b></div>
+  <div class="brand"><small>2027 [고등] 기술·가정</small><b>수업 자료실</b></div>
   <nav>
     <button class="item on" type="button" data-go="top"><span class="no">⌂</span>처음 화면</button>
     <div class="grp">Ⅳ. 공학의 기초</div>
@@ -146,6 +161,7 @@ h1 em{font-style:normal;color:var(--orange)}
     <span class="mark"><img src="assets/kteta.png" alt="KTETA 전국기술공학교사모임"></span>
   </div>
 
+  <div class="body">
   <div class="scroll" id="scroll">
     <div class="head" id="top">
       <h1>공학은 어떻게 <em>우리의 삶</em>을 바꿀까?</h1>
@@ -190,7 +206,14 @@ h1 em{font-style:normal;color:var(--orange)}
       </div>
     </div>
 
-    <div class="foot">© 2027 공학하는 기술쌤 · 교과서: 이춘식 외, 『고등학교 기술·가정』(천재교육) 내용을 수업용으로 재구성함 · 그림: AI 생성(교사 제작)</div>
+    <div class="foot" id="footline">© 2027 공학하는 기술쌤 · 교과서: 이춘식 외, 『고등학교 기술·가정』(천재교육) 내용을 수업용으로 재구성함 · 그림: AI 생성(교사 제작)</div>
+  </div>
+  <div class="rail" id="rail" aria-hidden="true">
+    <button type="button" id="rUp" tabindex="-1">▲</button>
+    <div class="track" id="track"><div class="marks" id="marks"></div><div class="thumb" id="thumb"></div></div>
+    <button type="button" id="rDn" tabindex="-1">▼</button>
+    <span class="pct" id="pct">0%</span>
+  </div>
   </div>
 </div>
 
@@ -240,6 +263,31 @@ h1 em{font-style:normal;color:var(--orange)}
     document.body.classList.remove('open');
     if (el && el.classList.contains('tilt')) { el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }, { transform: 'scale(1)' }], { duration: 500, delay: 250 }); }
   }));
+
+  /* 직접 만든 스크롤 막대: 크기·위치 맞추기, 끌기, 트랙 누르기, 위아래 버튼 */
+  {
+    const sc = scroll, rail = document.getElementById('rail'), tr = document.getElementById('track'), th = document.getElementById('thumb'), pct = document.getElementById('pct'), mk = document.getElementById('marks');
+    let drag = null;
+    const sync = () => {
+      const max = sc.scrollHeight - sc.clientHeight, H = tr.clientHeight;
+      const h = Math.max(56, H * sc.clientHeight / sc.scrollHeight);
+      rail.classList.toggle('full', max <= 1);
+      th.style.height = Math.min(H, h) + 'px';
+      th.style.top = (max > 1 ? (H - Math.min(H, h)) * sc.scrollTop / max : 0) + 'px';
+      pct.textContent = (max > 1 ? Math.round(sc.scrollTop / max * 100) : 100) + '%';
+      mk.innerHTML = '';
+      if (max > 1) document.querySelectorAll('.unit').forEach(u => { const i = document.createElement('i'); i.style.top = Math.min(100, u.offsetTop / sc.scrollHeight * 100) + '%'; mk.appendChild(i); });
+    };
+    sc.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(sync).observe(sc); new ResizeObserver(sync).observe(tr);
+    th.addEventListener('pointerdown', e => { if (rail.classList.contains('full')) return; drag = { y: e.clientY, t: sc.scrollTop }; th.setPointerCapture(e.pointerId); th.classList.add('drag'); e.preventDefault(); e.stopPropagation(); });
+    th.addEventListener('pointermove', e => { if (!drag) return; const max = sc.scrollHeight - sc.clientHeight, room = tr.clientHeight - th.offsetHeight; sc.scrollTop = drag.t + (e.clientY - drag.y) * (room > 0 ? max / room : 0); });
+    ['pointerup', 'pointercancel'].forEach(t => th.addEventListener(t, () => { drag = null; th.classList.remove('drag'); }));
+    tr.addEventListener('pointerdown', e => { if (e.target === th) return; const r = tr.getBoundingClientRect(); sc.scrollTo({ top: (e.clientY - r.top) / r.height * (sc.scrollHeight - sc.clientHeight), behavior: still ? 'auto' : 'smooth' }); });
+    document.getElementById('rUp').addEventListener('click', () => sc.scrollBy({ top: -260, behavior: still ? 'auto' : 'smooth' }));
+    document.getElementById('rDn').addEventListener('click', () => sc.scrollBy({ top: 260, behavior: still ? 'auto' : 'smooth' }));
+    sync();
+  }
 
   /* 휴대폰: 사이드바 열고 닫기 */
   const m = document.getElementById('menu'), s = document.getElementById('scrim');
