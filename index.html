@@ -399,7 +399,7 @@ h1 em{font-style:normal;color:var(--orange)}
   /* ---------- 웹앱 카드 ---------- */
   const appList = document.getElementById('appList'), appNav = document.getElementById('appNav');
   const HUES = { 1: 150, 4: 42, 7: 200, 10: 340, 13: 95, 16: 260 };
-  fetch('assets/apps.json').then(r => r.json()).then(A => {
+  fetch('assets/apps.json', { cache: 'no-cache' }).then(r => r.json()).then(A => {
     appList.innerHTML = A.map((a, i) => `
       <div class="pc${a.wip ? ' gold' : (HUES[i] != null ? ' glow' : '')}" id="app-${esc(a.id)}" style="--h:${HUES[i] ?? 95};--gd:${-i * .37}s">
         <div class="flip">
