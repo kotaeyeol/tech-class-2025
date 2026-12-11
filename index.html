@@ -210,7 +210,6 @@ h1 em{font-style:normal;color:var(--orange)}
   </div>
   <div class="rail" id="rail" aria-hidden="true">
     <div class="track" id="track"><div class="marks" id="marks"></div><div class="thumb" id="thumb"></div></div>
-    <span class="pct" id="pct">0%</span>
   </div>
   </div>
 </div>
@@ -264,7 +263,7 @@ h1 em{font-style:normal;color:var(--orange)}
 
   /* 직접 만든 스크롤 막대: 크기·위치 맞추기, 끌기, 트랙 누르기, 위아래 버튼 */
   {
-    const sc = scroll, rail = document.getElementById('rail'), tr = document.getElementById('track'), th = document.getElementById('thumb'), pct = document.getElementById('pct'), mk = document.getElementById('marks');
+    const sc = scroll, rail = document.getElementById('rail'), tr = document.getElementById('track'), th = document.getElementById('thumb'), mk = document.getElementById('marks');
     let drag = null;
     const sync = () => {
       const max = sc.scrollHeight - sc.clientHeight, H = tr.clientHeight;
@@ -272,7 +271,6 @@ h1 em{font-style:normal;color:var(--orange)}
       rail.classList.toggle('full', max <= 1);
       th.style.height = Math.min(H, h) + 'px';
       th.style.top = (max > 1 ? (H - Math.min(H, h)) * sc.scrollTop / max : 0) + 'px';
-      pct.textContent = (max > 1 ? Math.round(sc.scrollTop / max * 100) : 100) + '%';
       mk.innerHTML = '';
       if (max > 1) document.querySelectorAll('.unit').forEach(u => { const i = document.createElement('i'); i.style.top = Math.min(100, u.offsetTop / sc.scrollHeight * 100) + '%'; mk.appendChild(i); });
     };
