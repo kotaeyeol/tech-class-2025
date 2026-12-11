@@ -175,6 +175,7 @@ h1 em{font-style:normal;color:var(--orange)}
 .visit.pri{background:#446b36;border-color:#446b36;color:#fff}
 .visit.pri:hover{background:#3a5c2e}
 .visit span{opacity:.7}
+.back p.brief{-webkit-line-clamp:3}
 .links.row{flex-direction:row}
 .links.row .visit.pri{flex:1}
 .qrb{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border:1px solid #cbdcb8;border-radius:10px;background:var(--c-soft);color:var(--c-visit);font:700 14px var(--orbit),sans-serif;cursor:pointer;transition:background .2s,transform .2s}
@@ -284,10 +285,12 @@ h1 em{font-style:normal;color:var(--orange)}
   const UNITS = [
     { name: 'Ⅳ. 공학의 기초', sub: '1. 공학의 세계', lessons: [
       { id: 'l1', no: 1, title: '공학의 의미와 발달', cat: 'ENGINEERING · 01', hue: 95,
+        brief: '과학·기술·공학의 차이와 공학의 특징을 익히고, 시대별 공학의 발달을 살펴봐요.',
         desc: '자연에서 배운 공학으로 문을 열고, 과학·기술·공학의 차이와 공학의 특징 4가지를 익힌 뒤 고대부터 현대까지 공학이 사회를 어떻게 바꾸었는지 탐구해요.',
         tags: ['과학·기술·공학', '공학의 특징', '시대별 공학'],
         deck: 'lesson01/', teacher: 'lesson01/worksheet-teacher.pdf', student: 'lesson01/worksheet-student.pdf' },
       { id: 'l2', no: 2, title: '공학적 문제 해결 과정과 혁신 사례', short: '문제 해결과 혁신', cat: 'ENGINEERING · 02', hue: 28, soon: true,
+        brief: '공학적 문제 해결 7단계를 실내화 예시로 익히고, 공학 혁신 사례를 살펴봐요.',
         desc: '사용자 요구 확인부터 평가까지 공학적 문제 해결 7단계를 실내화 예시로 익히고, 스마트 공장·드론 배송·스마트 홈 같은 혁신 사례를 살펴봐요.',
         tags: ['문제 해결 7단계', '평가 행렬법', '혁신 사례'] }
     ] }
@@ -340,6 +343,7 @@ h1 em{font-style:normal;color:var(--orange)}
           <button type="button" class="close" aria-label="카드 되돌리기">↺</button>
           <div class="meta"><span>${l.no}차시</span><b>${esc(u.name)}</b></div>
           <h3>${esc(l.title)}</h3>
+          <p class="brief">${esc(l.brief)}</p>
           <div class="links">${l.soon ? `<span class="visit" style="opacity:.7">준비 중이에요</span>` :
             `<a class="visit pri" href="${esc(l.deck)}" target="_blank" rel="noopener">수업 자료 <span>↗</span></a>
              <a class="visit" href="${esc(l.teacher)}" target="_blank" rel="noopener">교사용 학습지 <span>PDF ↗</span></a>

@@ -6,7 +6,7 @@
     "category": "정보통신 · 보안 기술",
     "en": "SECURITY · BETA",
     "url": "https://kotaeyeol.github.io/looplab-security/",
-    "description": "보안팀 신입이 되어 사무실을 누비며 보안 장비를 챙기고, 해킹 위협에 맞서 나가는 3D 게임이에요. 암호화·사용자 인증·접근 제어 기술을 직접 골라 쓰며, 선택에 따라 달라지는 결말 속에서 AI 윤리와 디지털 리터러시를 함께 생각해 봅니다. 지금은 베타 버전이라 계속 다듬고 있어요.",
+    "description": "보안팀 신입이 되어 암호화·인증·접근 제어로 해킹 위협에 맞서는 3D 게임이에요.",
     "tags": [
       "AI 윤리",
       "리터러시",
@@ -23,7 +23,7 @@
     "category": "기술의 개념 · 멀티플레이",
     "en": "MULTIPLAYER · OX QUIZ",
     "url": "https://kotaeyeol.github.io/OXplayground/",
-    "description": "학교 앞 운동장에 반 친구들이 캐릭터로 모여요. 선생님이 낸 문제를 보고 방향키나 터치로 O 구역과 X 구역 중 정답이라고 생각하는 쪽으로 달려가면, 울타리가 닫히는 순간 판정이 나요. 틀리면 응원석으로 가서 이모티콘으로 친구들을 응원하고, 마지막까지 살아남은 사람이 우승이에요. 선생님은 교사 메뉴에서 문제를 내고 진행을 조절할 수 있어요. (선생님 비밀번호: 1234)",
+    "description": "문제를 보고 O·X 구역으로 달려가는 반 전체 퀴즈 게임이에요. (교사 비밀번호 1234)",
     "tags": [
       "실시간 멀티플레이",
       "O/X 퀴즈",
@@ -40,7 +40,7 @@
     "category": "기술 수업 · 멀티플레이",
     "en": "MULTIPLAYER · GOLDEN BELL",
     "url": "https://kotaeyeol.github.io/OXplayground/goldenbell/",
-    "description": "학교 강당에 반 친구들이 캐릭터로 모여요. 선생님이 낸 문제를 보고 각자 화이트보드에 그림이나 글로 답을 적어 제출하면, 다 함께 답을 공개해요. 탈락형으로 하면 틀린 친구는 응원단으로 가서 끝까지 남은 친구를 응원해요. 선생님은 교사 메뉴에서 문제와 시간을 조절할 수 있어요. (선생님 비밀번호: 1234)",
+    "description": "화이트보드에 답을 적어 함께 공개하는 반 전체 골든벨이에요. (교사 비밀번호 1234)",
     "tags": [
       "실시간 멀티플레이",
       "화이트보드 답안",
@@ -57,7 +57,7 @@
     "category": "디지털 기술 · 시뮬레이션",
     "en": "DIGITAL TWIN",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/digital-twin/",
-    "description": "현실 건물과 가상 건물을 연결하며 디지털 트윈을 3단계로 알아가요. 모양 따라하기에서 실시간 데이터 연동으로 나아가고, 가상 건물에서 태풍과 보강 대책을 미리 실험한 뒤 현실에 적용하는 과정을 체험합니다.",
+    "description": "현실 건물과 가상 건물을 연결하며 디지털 트윈을 3단계로 체험해요.",
     "tags": [
       "디지털 트윈",
       "3단계 체험",
@@ -74,7 +74,7 @@
     "category": "반도체 · 협동 게임",
     "en": "SEMICONDUCTOR",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/cleanroom/",
-    "description": "연구원이 되어 웨이퍼를 옮기고 8단계 공정 미션을 해결해 반도체 칩을 완성해요. 혼자 또는 둘이 협동할 수 있고, 안내를 따라가는 연습 모드와 5분 도전 모드를 제공합니다.",
+    "description": "웨이퍼를 옮기며 8단계 공정 미션으로 반도체 칩을 완성해요. 2인 협동 가능.",
     "tags": [
       "픽셀 게임",
       "1·2인 플레이",
@@ -91,7 +91,7 @@
     "category": "생명 기술 · 실험 게임",
     "en": "BIO LAB 01",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/insulin/",
-    "description": "인슐린을 만드는 유전자 재조합 실험을 픽셀 게임으로 체험해요. 꺼내기·자르기·붙이기·넣기·키우기·모으기의 6단계 미션을 혼자 또는 두 명이 함께 수행합니다.",
+    "description": "인슐린을 만드는 유전자 재조합 실험을 6단계 픽셀 게임으로 체험해요.",
     "tags": [
       "유전자 재조합",
       "6단계 미션",
@@ -108,7 +108,7 @@
     "category": "생명 기술 · 복제 실험",
     "en": "BIO LAB 02",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/dolly/",
-    "description": "신입 연구원이 되어 복제 양 돌리를 탄생시킨 핵 이식 실험을 따라가요. 체세포 채취와 배양, 탈핵, 핵 이식, 배아 배양과 착상을 경험하고 생명 기술의 윤리도 함께 생각합니다.",
+    "description": "복제 양 돌리를 탄생시킨 핵 이식 실험을 따라가며 생명 기술의 윤리도 생각해요.",
     "tags": [
       "핵 이식",
       "픽셀 실험실",
@@ -125,7 +125,7 @@
     "category": "에너지 · 발전",
     "en": "ENERGY",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/energy/",
-    "description": "A섬과 B섬을 번갈아 둘러보며 다양한 에너지의 발전 과정을 탐색해요. 발전소를 눌러 전기가 만들어지는 흐름을 살펴보는 3D 에너지 학습 공간입니다.",
+    "description": "A섬과 B섬의 발전소를 눌러 전기가 만들어지는 과정을 3D로 살펴봐요.",
     "tags": [
       "에너지 전환",
       "발전 과정",
@@ -142,7 +142,7 @@
     "category": "수송 기술 · 자동차",
     "en": "TRANSPORT",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/car-power/",
-    "description": "힘을 만드는 방식이 서로 다른 네 대의 자동차가 서킷을 달려요. 자동차를 눌러 내부를 들여다보고, 동력의 원리와 차이를 한눈에 비교해 보세요.",
+    "description": "동력 방식이 다른 자동차 네 대를 눌러 보며 동력의 원리를 비교해요.",
     "tags": [
       "자동차 동력",
       "내부 탐색",
@@ -159,7 +159,7 @@
     "category": "건설 기술 · 시공",
     "en": "CONSTRUCTION",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/construction/",
-    "description": "텅 빈 땅에서 건물이 완성되기까지, 시공 순서를 8단계로 따라가요. 준비·땅 파기·기초·뼈대·외벽·설비·실내·완성의 변화를 3D로 살펴보고, 원하는 단계를 다시 재생하며 건설 과정을 익힙니다.",
+    "description": "텅 빈 땅에서 건물이 완성되기까지 시공 8단계를 3D로 따라가요.",
     "tags": [
       "시공 8단계",
       "3D 건물",
@@ -176,7 +176,7 @@
     "category": "설계 · 도면",
     "en": "DRAFTING",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/cad/",
-    "description": "입체 모형을 여러 방향에서 바라보고, 그에 맞는 도면을 찾아보세요. 투상도 배치 퍼즐과 고르기 활동을 통해 제1각법·제3각법을 연습하고 공간을 읽는 힘을 기릅니다.",
+    "description": "입체 모형에 맞는 도면을 찾으며 제1각법·제3각법을 연습해요.",
     "tags": [
       "정투상도",
       "배치 퍼즐",
@@ -193,7 +193,7 @@
     "category": "물류 · 직업 체험",
     "en": "LOGISTICS",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/logistics/",
-    "description": "물류센터의 신입 직원이 되어 상품이 고객에게 도착하기까지의 여정을 따라가요. 입고·보관·주문접수·피킹·분류·포장·출고·배송, 8개 공정을 순서대로 체험하며 물류의 흐름을 익힙니다.",
+    "description": "물류센터 신입이 되어 입고부터 배송까지 물류 8개 공정을 체험해요.",
     "tags": [
       "8개 공정",
       "역할 체험",
@@ -210,7 +210,7 @@
     "category": "정보통신 · 제품 구조",
     "en": "REVERSE ENGINEERING",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/reverse-engineering/",
-    "description": "아이폰의 내부를 단계별로 분해하며 제품의 구조를 탐색해요. 일반 아이폰과 아이폰 듀오 모형에서 화면·카메라·배터리·메인보드 등 부품을 선택해 자세히 살펴보고, 부품의 구성과 분류를 알아보는 리버스 엔지니어링 학습 공간입니다.",
+    "description": "아이폰을 단계별로 분해하며 부품의 구성과 분류를 살펴봐요.",
     "tags": [
       "3D 분해 탐색",
       "부품 관찰",
@@ -227,7 +227,7 @@
     "category": "제조 기술 · 적층 제조",
     "en": "3D PRINTING",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/3d-printer/",
-    "description": "노즐이 움직이는 경로를 직접 따라 그리며 FDM 방식의 3D 프린팅을 체험해요. 모형이 한 층씩 쌓이는 과정을 3D로 살펴보고, 노즐 속도와 정확도·스트링·뭉침을 확인하며 출력 과정을 익힙니다. 필라멘트 색상과 관찰 시점도 바꿀 수 있어요.",
+    "description": "노즐 경로를 따라 그리며 FDM 3D 프린팅이 한 층씩 쌓이는 과정을 익혀요.",
     "tags": [
       "FDM 방식",
       "층별 출력",
@@ -244,7 +244,7 @@
     "category": "퍼즐 · 아케이드",
     "en": "BLOCK PUZZLE",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/twin-galaxy/",
-    "description": "위에서는 아래로, 아래에서는 위로! 반대 방향의 블록 두 개를 하나의 조작으로 움직여 중앙 중력선에 쌓아 보세요. 두 필드에서 줄을 함께 지우면 더블 클리어 보너스를 얻습니다.",
+    "description": "위아래 두 판의 블록을 한 번에 움직여 중앙 중력선에 쌓는 퍼즐이에요.",
     "tags": [
       "양방향 중력",
       "동시 조작",
@@ -261,7 +261,7 @@
     "category": "인공지능 · 머신러닝",
     "en": "AI · HAND RUNNER",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/hand-runner/",
-    "description": "내 손 모양 세 가지를 AI에게 가르치고, 그 AI로 로봇 로보를 점프하거나 숙이게 해서 장애물 20개를 통과해요. 게임이 끝나면 AI가 어디서 왜 틀렸는지 리포트로 보여주고, 예시를 보완해 다시 도전해요.",
+    "description": "손 모양 세 가지를 AI에게 가르쳐 로봇이 장애물을 피하게 해요.",
     "tags": [
       "데이터 수집",
       "k-최근접 이웃",
@@ -278,7 +278,7 @@
     "category": "인공지능 · 머신러닝",
     "en": "AI · FACE RUNNER",
     "url": "https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/face-runner/",
-    "description": "내 표정 세 가지를 AI에게 가르치고, 그 AI로 고양이 치즈를 왼쪽·가운데·오른쪽 줄로 움직여 장애물을 피해요. 게임이 끝나면 AI가 어디서 왜 틀렸는지 리포트로 보여주고, 예시를 보완해 다시 도전해요.",
+    "description": "표정 세 가지를 AI에게 가르쳐 고양이 치즈가 장애물을 피하게 해요.",
     "tags": [
       "데이터 수집",
       "k-최근접 이웃",
