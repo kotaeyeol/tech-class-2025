@@ -336,11 +336,13 @@ table.mtx tr.pick td{background:#FFF7ED;font-weight:800}
 .slide.ans table.mtx tr.pick td:first-child::after{content:" ✔";color:#E06C14}
 table.mtx .blank{height:52px}
 .blanks.sm li{font-size:34px}
-.g4s .card h3 .blank{width:150px;height:64px;vertical-align:middle}
-.g4s .card h3 .blank.cho{width:170px;display:inline-flex;align-items:center;justify-content:center}
+.g4s .card h3 .blank{width:150px;height:64px;vertical-align:-10px}
+.g4s .card h3 .blank.cho{width:170px;display:inline-flex;align-items:center;justify-content:center;vertical-align:-10px}
 .g4s .card h3 .blank.cho::before{content:attr(data-c)!important;float:none!important;margin:0!important;color:var(--sub)}
-.g4s .card h3 .blank.cho::after{content:none!important}
-.g4s .card h3 .blank.cho.ans1::before,.slide.ans .g4s .card h3 .blank.cho::before{content:attr(data-a)!important;color:var(--accent)}
+.g4s .card h3 .blank::after{content:none!important}
+.g4s .card h3 .blank.ans1,.slide.ans .g4s .card h3 .blank{display:inline!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 .12em!important;vertical-align:baseline!important;font:inherit!important;color:var(--accent)!important;line-height:inherit!important}
+.g4s .card h3 .blank.ans1::before,.slide.ans .g4s .card h3 .blank::before{content:attr(data-a)!important;float:none!important;margin:0!important;font:inherit!important;color:inherit!important;line-height:inherit!important}
+.g4s .card h3 .blank.cho.ans1,.slide.ans .g4s .card h3 .blank.cho{margin:0!important}
 .bins3.short .card{min-height:300px}
 .grid32.g4.g4s{grid-auto-rows:232px}
 </style>
