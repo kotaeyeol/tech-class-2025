@@ -340,8 +340,6 @@ h1 em{font-style:normal;color:var(--orange)}
           <button type="button" class="close" aria-label="카드 되돌리기">↺</button>
           <div class="meta"><span>${l.no}차시</span><b>${esc(u.name)}</b></div>
           <h3>${esc(l.title)}</h3>
-          <p>${esc(l.desc)}</p>
-          <div class="tags">${l.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
           <div class="links">${l.soon ? `<span class="visit" style="opacity:.7">준비 중이에요</span>` :
             `<a class="visit pri" href="${esc(l.deck)}" target="_blank" rel="noopener">수업 자료 <span>↗</span></a>
              <a class="visit" href="${esc(l.teacher)}" target="_blank" rel="noopener">교사용 학습지 <span>PDF ↗</span></a>
