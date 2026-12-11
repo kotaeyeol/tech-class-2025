@@ -296,7 +296,22 @@ html body #secnav button{text-align:left;font-size:17px;padding:10px 18px;border
 body.navopen #navbtn{background:var(--ink);color:#fff}
 #navbtn:focus-visible{outline:4px solid var(--check);outline-offset:2px}
 body.zoomon #navbtn,body.area #navbtn,body.pen #navbtn,body.editing #navbtn{display:none}
-@media print{#navbtn{display:none}}
+@media print{#navbtn,#ctlbtn{display:none}}
+#ctlbtn{position:fixed;right:12px;top:12px;z-index:7;margin:0;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--ink);background:rgba(255,255,255,.94);border:2px solid var(--ink);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.15);cursor:pointer}
+#ctlbtn i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor}
+body:not(.ctlshut) #ctlbtn{background:var(--ink);color:#fff}
+#ctlbtn:focus-visible{outline:4px solid var(--check);outline-offset:2px}
+html body .ctl{right:64px}
+body.ctlshut:not(.zoomon):not(.area):not(.spread):not(.pen):not(.editing) .ctl{display:none}
+body.zoomon #ctlbtn,body.area #ctlbtn,body.spread #ctlbtn,body.pen #ctlbtn,body.editing #ctlbtn{display:none}
+body.zoomon .ctl,body.area .ctl,body.spread .ctl,body.pen .ctl{right:14px}
+#fsbtn{position:fixed;right:12px;bottom:12px;z-index:7;margin:0;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);background:rgba(255,255,255,.94);border:2px solid var(--ink);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);cursor:pointer;opacity:.7}
+#fsbtn:hover,#fsbtn:focus-visible{opacity:1}
+#fsbtn svg{width:22px;height:22px}
+#fsbtn .ex{display:none}body.isfs #fsbtn .en{display:none}body.isfs #fsbtn .ex{display:block}
+#fsbtn:focus-visible{outline:4px solid var(--check);outline-offset:2px}
+body.pen #fsbtn,body.editing #fsbtn{display:none}
+@media print{#fsbtn{display:none}}
 </style>
 </head><body>
 
@@ -1828,6 +1843,28 @@ var EMBED_LINKS=[];
  (s.fxEnter=s.fxEnter||[]).push(function(){ zoom(-1); cv.forEach(function(c){ c.classList.remove('open'); }); upd(); });
  upd();
  });
+})();
+</script>
+<button type="button" id="fsbtn" aria-label="전체 화면" title="전체 화면"><svg class="en" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+<script>
+/* ===== 우측 하단 전체 화면 버튼 ===== */
+(function(){ var b=document.getElementById('fsbtn'), d=document;
+ function fs(){ return d.fullscreenElement||d.webkitFullscreenElement; }
+ function sync(){ var on=!!fs(); d.body.classList.toggle('isfs',on); b.setAttribute('aria-label',on?'전체 화면 끝내기':'전체 화면'); b.title=b.getAttribute('aria-label'); }
+ b.addEventListener('mousedown',function(e){ e.preventDefault(); });
+ b.addEventListener('click',function(e){ e.stopPropagation(); var el=d.documentElement;
+  try{ if(fs()){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); } else { var p=(el.requestFullscreen||el.webkitRequestFullscreen).call(el); if(p&&p.catch) p.catch(function(){}); } }catch(_){} });
+ d.addEventListener('fullscreenchange',sync); d.addEventListener('webkitfullscreenchange',sync); sync();
+})();
+</script>
+<button type="button" id="ctlbtn" aria-label="도구 메뉴 열기" title="도구 메뉴" aria-expanded="false"><i></i><i></i><i></i></button>
+<script>
+/* ===== 우측 상단 도구 막대(이전·다음 … 편집)를 열고 접는 버튼 ===== */
+(function(){ var b=document.getElementById('ctlbtn'), body=document.body;
+ function set(open){ body.classList.toggle('ctlshut',!open); b.setAttribute('aria-expanded',open); b.setAttribute('aria-label',open?'도구 메뉴 접기':'도구 메뉴 열기'); }
+ b.addEventListener('mousedown',function(e){ e.preventDefault(); });
+ b.addEventListener('click',function(e){ e.stopPropagation(); set(body.classList.contains('ctlshut')); });
+ set(false);
 })();
 </script>
 <button type="button" id="navbtn" aria-label="메뉴" title="메뉴" aria-expanded="false" aria-controls="secnav"><i></i></button>
