@@ -1,4 +1,4 @@
-# tech-class-2027
+# tech-class-2025
 
 기술·가정 Ⅳ. 공학의 기초 차시별 수업 자료 (GitHub Pages)
 
