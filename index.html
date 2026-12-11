@@ -142,6 +142,26 @@ h1 em{font-style:normal;color:var(--orange)}
 @keyframes soft-glow{0%,100%{box-shadow:inset 0 0 18px #ffffffb8,0 0 14px hsl(var(--h) 72% 62% / .38),0 0 30px hsl(var(--h) 68% 68% / .23),0 8px 25px #4e773f18}50%{box-shadow:inset 0 0 28px #ffffffee,0 0 23px hsl(var(--h) 82% 62% / .6),0 0 49px hsl(var(--h) 75% 67% / .38),0 12px 25px #4e773f18}}
 .pc.soon .front{opacity:.85}
 
+/* ===== C 글래스 테마 ===== */
+.pc{--h:95}
+.pc.gold{--h:42}
+.front,.pc.glow .front,.pc.gold .front{background:radial-gradient(circle at 104% -4%,hsl(var(--h) 60% 62% / .38),transparent 46%),radial-gradient(circle at -10% 110%,hsl(var(--h) 50% 70% / .16),transparent 50%),linear-gradient(150deg,#ffffffeb,#ffffffa6);border:1px solid #fff;box-shadow:0 0 0 1px hsl(var(--h) 40% 45% / .16),inset 0 1px 0 #fff,0 18px 34px -16px hsl(var(--h) 45% 38% / .5);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);animation:none}
+.pc:hover .front{border-color:#fff;box-shadow:0 0 0 1px hsl(var(--h) 45% 45% / .3),inset 0 1px 0 #fff,0 0 30px -6px hsl(var(--h) 60% 55% / .45),0 26px 44px -18px hsl(var(--h) 45% 32% / .55)}
+.idx,.pc.gold .idx{color:hsl(var(--h) 38% 34% / .85)}
+.mk,.pc.glow .mk,.pc.gold .mk{color:hsl(var(--h) 45% 40%);filter:none}
+.ttl,.pc.gold .ttl{color:var(--ink)}
+.cat,.pc.gold .cat{color:hsl(var(--h) 25% 38% / .8)}
+.cat i{background:hsl(var(--h) 45% 48%)}
+.th{box-shadow:0 0 0 1px #fff,0 8px 18px -10px hsl(var(--h) 40% 30% / .45)}
+.back{background:linear-gradient(150deg,#fffffff2,#fafbf7e8);border:1px solid #fff;box-shadow:0 0 0 1px hsl(var(--h) 40% 45% / .18),0 26px 50px -22px hsl(var(--h) 40% 30% / .5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.meta b{color:hsl(var(--h) 40% 38%)}
+.back h3{color:var(--ink)}
+/* 수업 자료 카드: 이미지 없이 */
+.pc.les .num{position:absolute;left:18px;top:40px;font:700 92px/1 var(--orbit);letter-spacing:-4px;color:transparent;background:linear-gradient(160deg,hsl(var(--h) 50% 52%),hsl(var(--h) 45% 72% / .55));-webkit-background-clip:text;background-clip:text}
+.pc.les .unitn{position:absolute;left:20px;right:20px;top:150px;font:700 12px/1.4 var(--orbit);color:hsl(var(--h) 40% 36%);letter-spacing:.2px}
+.pc.les .ttl{top:174px;font-size:21px;line-height:1.35}
+.pc.les .gl{position:absolute;left:20px;right:20px;top:236px;font-size:12.5px;line-height:1.55;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
 .back{transform:rotateY(180deg);background:var(--c-dlg);border:1px solid #fff;color:#344d3a;box-shadow:0 26px 50px -22px #35533466;display:flex;flex-direction:column;padding:20px 20px 18px}
 .meta{display:flex;justify-content:space-between;gap:10px;font:600 10.5px/1.3 var(--orbit);letter-spacing:.8px;color:#8d9e83;padding-right:38px}
 .meta b{color:#769752;font-weight:600}
@@ -263,7 +283,7 @@ h1 em{font-style:normal;color:var(--orange)}
 {
   const UNITS = [
     { name: 'Ⅳ. 공학의 기초', sub: '1. 공학의 세계', lessons: [
-      { id: 'l1', no: 1, title: '공학의 의미와 발달', cat: 'ENGINEERING · 01', hue: 95, img: 'assets/lessons/lesson01.jpg',
+      { id: 'l1', no: 1, title: '공학의 의미와 발달', cat: 'ENGINEERING · 01', hue: 95,
         desc: '자연에서 배운 공학으로 문을 열고, 과학·기술·공학의 차이와 공학의 특징 4가지를 익힌 뒤 고대부터 현대까지 공학이 사회를 어떻게 바꾸었는지 탐구해요.',
         tags: ['과학·기술·공학', '공학의 특징', '시대별 공학'],
         deck: 'lesson01/', teacher: 'lesson01/worksheet-teacher.pdf', student: 'lesson01/worksheet-student.pdf' },
@@ -306,12 +326,14 @@ h1 em{font-style:normal;color:var(--orange)}
   /* ---------- 수업 자료 카드 ---------- */
   const lessonList = document.getElementById('lessonList'), lessonNav = document.getElementById('lessonNav');
   lessonList.innerHTML = UNITS.map(u => `<div class="unit"><h2>${esc(u.name)}</h2><span>${esc(u.sub)}</span></div><div class="grid">` + u.lessons.map(l => `
-    <div class="pc glow${l.soon ? ' soon' : ''}" id="${l.id}" style="--h:${l.hue};--gd:${-l.no * .6}s">
+    <div class="pc les${l.soon ? ' soon' : ''}" id="${l.id}" style="--h:${l.hue};--gd:${-l.no * .6}s">
       <div class="flip">
         <div class="face front" role="button" tabindex="0" aria-label="${esc(l.no + '차시 ' + l.title)} 카드 뒤집기">
           <span class="idx">${pad(l.no)}차시</span>${STAR}
-          <div class="th">${l.img ? `<img src="${esc(l.img)}" alt="" loading="lazy">` : `<span class="big">${pad(l.no)}</span>`}</div>
+          <div class="num">${pad(l.no)}</div>
+          <div class="unitn">${esc(u.sub)}</div>
           <div class="ttl">${esc(l.title)}</div>
+          <div class="gl">${esc(l.tags.join(' · '))}</div>
           <div class="cat"><span>${esc(l.soon ? '준비 중 · COMING SOON' : l.cat)}</span><i></i></div>
         </div>
         <div class="face back">
