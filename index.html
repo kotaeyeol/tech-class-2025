@@ -127,11 +127,12 @@ h1 em{font-style:normal;color:var(--orange)}
 .box p{margin:0;color:var(--sub);font-size:15.5px}
 .box ul{margin:10px 0 0;padding-left:1.1em;color:var(--sub);font-size:15px}
 .go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
-.go button{display:flex;align-items:center;gap:14px;text-align:left;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.go button:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(27,47,82,.5)}
+.go button,.go .gobtn{display:flex;align-items:center;gap:14px;text-align:left;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.go button:hover,.go .gobtn:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(27,47,82,.5)}
 .go .ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff}
 .go .ic svg{width:24px;height:24px}
 .go b{display:block;font-size:18px}
+.go .gobtn{text-decoration:none;color:inherit}
 .go span span{font-size:14px;color:var(--sub)}
 
 /* ---------- 카드 (TAEYEOL'S LAB 테마) ---------- */
@@ -282,6 +283,7 @@ h1 em{font-style:normal;color:var(--orange)}
       <div class="go">
         <button type="button" data-goto="lessons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg></span><span><b>수업 자료실</b><span id="cntL"></span></span></button>
         <button type="button" data-goto="apps"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><path d="M17.25 13.5v7.5M13.5 17.25H21"/></svg></span><span><b>학습 웹앱실</b><span id="cntA"></span></span></button>
+        <a class="gobtn" href="workflow/" target="_blank" rel="noopener"><span class="ic" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h5a3 3 0 0 1 3 3v6M15 18h-5a3 3 0 0 1-3-3V9"/></svg></span><span><b>제작 과정 보기 ↗</b><span>교사 · Claude · Gemini 8단계</span></span></a>
       </div>
     </section>
 
